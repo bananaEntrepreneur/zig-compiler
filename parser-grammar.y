@@ -49,10 +49,10 @@ array_type: '[' expr ']' PRIMITIVE_TYPE
 
 container_type: STRUCT '{' struct_members '}'
               | ENUM '{' enum_members '}'
-              | ENUM '(' type ')' '{' enum_members '}'
+              | ENUM '(' type ')' '{' enum_members decl_list '}'
               ;
 
-enum_members: enum_field_list decl_list
+enum_members: enum_field_list
             | enum_field_list enum_field
             ;
 
