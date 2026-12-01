@@ -6,6 +6,10 @@
 %token ERROR TRY CATCH
 
 %nonassoc ELSE
+%precedence IF_EXPR
+
+%right '=' ADD_ASSIGN SUB_ASSIGN MUL_ASSIGN DIV_ASSIGN MOD_ASSIGN
+
 %left OR
 %left AND
 %nonassoc '<' '>' LESS_EQUAL GREAT_EQUAL EQUAL NOT_EQUAL
@@ -15,6 +19,7 @@
 %right UMINUS NOT TRY
 %left '.' '(' '[' '{'
 
+%precedence ';'
 %%
 
 program: decl_list
@@ -135,7 +140,7 @@ expr: container_type
     | expr '.' ID '(' arg_list_opt ')'
     | BUILTIN '(' arg_list_opt ')'
 
-    | IF '(' expr ')' expr ELSE expr
+    | IF '(' expr ')' expr ELSE expr %prec IF_EXPR
 
     | expr CATCH expr
     | expr CATCH '|' ID '|' expr %prec CATCH
@@ -209,4 +214,5 @@ for_input: expr
 if_stmt: IF '(' expr ')' stmt
        | IF '(' expr ')' block ELSE stmt
        | IF '(' expr ')' assign ELSE stmt
+       | IF '(' expr ')' expr ELSE stmt
        ;
