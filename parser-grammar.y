@@ -52,14 +52,13 @@ container_type: STRUCT '{' struct_members '}'
               | ENUM '(' type ')' '{' enum_members '}'
               ;
 
-enum_members: enum_member_list
-            | enum_member_list enum_field
+enum_members: enum_field_list decl_list
+            | enum_field_list enum_field
             ;
 
-enum_member_list: %empty
-                | enum_member_list enum_field ','
-                | enum_member_list decl
-                ;
+enum_field_list: %empty
+               | enum_field_list enum_field ','
+               ;
 
 struct_members: struct_member_list
               | struct_member_list struct_field
@@ -171,9 +170,9 @@ block: '{' stmt_list '}'
      ;
 
 stmt_list: %empty
-               | stmt_list stmt
-               | stmt_list var_decl ';'
-               ;
+         | stmt_list stmt
+         | stmt_list var_decl ';'
+         ;
 
 stmt: expr ';'
     | assign ';'
