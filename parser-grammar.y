@@ -48,7 +48,7 @@ array_type: '[' expr ']' PRIMITIVE_TYPE
           ;
 
 container_type: STRUCT '{' struct_members '}'
-              | ENUM '{' enum_members '}'
+              | ENUM '{' enum_members decl_list '}'
               | ENUM '(' type ')' '{' enum_members decl_list '}'
               ;
 
