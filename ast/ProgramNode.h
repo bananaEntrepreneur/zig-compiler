@@ -8,7 +8,7 @@ class DeclNode;
 
 class ProgramNode {
     friend class DotPrinter;
-protected:
+
     int id;
     std::string name;
     DeclNode* decls = nullptr;

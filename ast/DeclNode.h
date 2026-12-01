@@ -15,12 +15,13 @@ enum DeclNodeType {
     ENUM_DECL_VAR,
     ENUM_DECL_FN,
     ENUM_DECL_PARAM,
-    ENUM_DECL_FIELD,
+    ENUM_DECL_STRUCT_FIELD,
+    ENUM_DECL_ENUM_FIELD,
 };
 
 class DeclNode {
     friend class DotPrinter;
-protected:
+    
     int id;
     DeclNodeType nodeType;
 
@@ -39,13 +40,9 @@ protected:
 
     DeclNode() { id = NextNodeId(); }
 
-    static DeclNode* CreateListImpl(DeclNode* first);
-    static DeclNode* CreateEmptyListImpl();
-
 public:
-    static DeclNode* CreateDeclList(DeclNode* first);
-    static DeclNode* CreateEmptyDeclList();
-    static DeclNode* AddToDeclList(DeclNode* declList, DeclNode* newDecl);
+    static DeclNode* CreateList(DeclNode* first);
+    static DeclNode* CreateEmptyList();
 
     static DeclNode* CreateConstDecl(const std::string& name, TypeNode* type, ExprNode* initValue);
     static DeclNode* CreateVarDecl(const std::string& name, TypeNode* type, ExprNode* initValue);
@@ -53,19 +50,14 @@ public:
     static DeclNode* CreateFnDecl(const std::string& name, DeclNode* paramList,
                                   TypeNode* returnType, bool returnsError, StmtNode* body);
 
-    static DeclNode* CreateParamList(DeclNode* firstParam);
-    static DeclNode* CreateEmptyParamList();
-    static DeclNode* AddToParamList(DeclNode* paramList, DeclNode* newParam);
-
     static DeclNode* CreateParamDecl(const std::string& name, TypeNode* type);
 
-    static DeclNode* CreateField(const std::string& name, TypeNode* type, ExprNode* defaultValue);
-
-    static DeclNode* CreateMemberList(DeclNode* firstMember);
-    static DeclNode* AddToMemberList(DeclNode* memberList, DeclNode* newMember);
+    static DeclNode* CreateStructField(const std::string& name, TypeNode* type, ExprNode* defaultValue);
+    static DeclNode* CreateEnumField(const std::string& name, ExprNode* value);
 
     static DeclNode* CreateMembers(DeclNode* memberList);
-    static DeclNode* AddFieldToMembers(DeclNode* members, DeclNode* field);
+
+    static DeclNode* AddToList(DeclNode* list, DeclNode* newElement);
 
     std::vector<DeclNode*>& getItems()  { return items; }
     std::vector<DeclNode*>& getParams() { return params; }

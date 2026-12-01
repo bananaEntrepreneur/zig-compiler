@@ -1,4 +1,5 @@
 #include "TypeNode.h"
+#include "DeclNode.h"
 
 TypeNode* TypeNode::CreatePrimitiveType(const std::string& name) {
     TypeNode* result = new TypeNode();
@@ -29,7 +30,15 @@ TypeNode* TypeNode::CreateStructType(DeclNode* members) {
     return result;
 }
 
-TypeNode* TypeNode::CreateEnumType(TypeNode* enumBaseType, DeclNode* members) {
+TypeNode* TypeNode::CreateEnumType(TypeNode* enumBaseType, DeclNode* enumMembers, DeclNode* declList) {
+    DeclNode* members = DeclNode::CreateEmptyDeclList();
+
+    for (DeclNode* member : enumMembers->getItems())
+        DeclNode::AddToDeclList(members, member);
+
+    for (DeclNode* decl : declList->getItems())
+        DeclNode::AddToDeclList(members, decl);
+
     TypeNode* result = new TypeNode();
     result->nodeType = ENUM_TYPE_ENUM;
     result->enumBaseType = enumBaseType;

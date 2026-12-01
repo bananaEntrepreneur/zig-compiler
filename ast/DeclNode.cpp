@@ -1,29 +1,16 @@
 #include "DeclNode.h"
 
-DeclNode* DeclNode::CreateListImpl(DeclNode* first) {
+DeclNode* DeclNode::CreateList(DeclNode* first) {
     DeclNode* result = new DeclNode();
     result->nodeType = ENUM_DECL_LIST;
     result->items.push_back(first);
     return result;
 }
 
-DeclNode* DeclNode::CreateEmptyListImpl() {
+DeclNode* DeclNode::CreateEmptyList() {
     DeclNode* result = new DeclNode();
     result->nodeType = ENUM_DECL_LIST;
     return result;
-}
-
-DeclNode* DeclNode::CreateDeclList(DeclNode* first) {
-    return CreateListImpl(first);
-}
-
-DeclNode* DeclNode::CreateEmptyDeclList() {
-    return CreateEmptyListImpl();
-}
-
-DeclNode* DeclNode::AddToDeclList(DeclNode* declList, DeclNode* newDecl) {
-    declList->items.push_back(newDecl);
-    return declList;
 }
 
 DeclNode* DeclNode::CreateConstDecl(const std::string& name, TypeNode* type, ExprNode* initValue) {
@@ -56,19 +43,6 @@ DeclNode* DeclNode::CreateFnDecl(const std::string& name, DeclNode* paramList,
     return result;
 }
 
-DeclNode* DeclNode::CreateParamList(DeclNode* firstParam) {
-    return CreateListImpl(firstParam);
-}
-
-DeclNode* DeclNode::CreateEmptyParamList() {
-    return CreateEmptyListImpl();
-}
-
-DeclNode* DeclNode::AddToParamList(DeclNode* paramList, DeclNode* newParam) {
-    paramList->items.push_back(newParam);
-    return paramList;
-}
-
 DeclNode* DeclNode::CreateParamDecl(const std::string& name, TypeNode* type) {
     DeclNode* result = new DeclNode();
     result->nodeType = ENUM_DECL_PARAM;
@@ -77,29 +51,24 @@ DeclNode* DeclNode::CreateParamDecl(const std::string& name, TypeNode* type) {
     return result;
 }
 
-DeclNode* DeclNode::CreateField(const std::string& name, TypeNode* type, ExprNode* defaultValue) {
+DeclNode* DeclNode::CreateStructField(const std::string& name, TypeNode* type, ExprNode* defaultValue) {
     DeclNode* result = new DeclNode();
-    result->nodeType = ENUM_DECL_FIELD;
+    result->nodeType = ENUM_DECL_STRUCT_FIELD;
     result->name = name;
     result->declType = type;
     result->defaultValue = defaultValue;
     return result;
 }
 
-DeclNode* DeclNode::CreateMemberList(DeclNode* firstMember) {
-    return CreateListImpl(firstMember);
+DeclNode* DeclNode::CreateEnumField(const std::string& name, ExprNode* value) {
+    DeclNode* result = new DeclNode();
+    result->nodeType = ENUM_DECL_ENUM_FIELD;
+    result->name = name;
+    result->initValue = value;
+    return result;
 }
 
-DeclNode* DeclNode::AddToMemberList(DeclNode* memberList, DeclNode* newMember) {
-    memberList->items.push_back(newMember);
-    return memberList;
-}
-
-DeclNode* DeclNode::CreateMembers(DeclNode* memberList) {
-    return CreateListImpl(memberList);
-}
-
-DeclNode* DeclNode::AddFieldToMembers(DeclNode* members, DeclNode* field) {
-    members->items.push_back(field);
-    return members;
+DeclNode* DeclNode::AddToList(DeclNode* list, DeclNode* newElement) {
+    list->items.push_back(newElement);
+    return list;
 }
