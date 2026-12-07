@@ -30,18 +30,10 @@ TypeNode* TypeNode::CreateStructType(DeclNode* members) {
     return result;
 }
 
-TypeNode* TypeNode::CreateEnumType(TypeNode* enumBaseType, DeclNode* enumMembers, DeclNode* declList) {
-    DeclNode* members = DeclNode::CreateEmptyDeclList();
-
-    for (DeclNode* member : enumMembers->getItems())
-        DeclNode::AddToDeclList(members, member);
-
-    for (DeclNode* decl : declList->getItems())
-        DeclNode::AddToDeclList(members, decl);
-
-    TypeNode* result = new TypeNode();
-    result->nodeType = ENUM_TYPE_ENUM;
-    result->enumBaseType = enumBaseType;
-    result->members = members;
-    return result;
+TypeNode* TypeNode::CreateEnumType(TypeNode* enumBaseType, DeclNode* members) {
+    TypeNode* node = new TypeNode();
+    node->nodeType = ENUM_TYPE_ENUM;
+    node->enumBaseType = enumBaseType;
+    node->members = members;
+    return node;
 }

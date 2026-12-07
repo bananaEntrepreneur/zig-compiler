@@ -106,13 +106,13 @@ array_type: '[' expr ']' PRIMITIVE_TYPE { $$ = TypeNode::CreateArrayType($2, Typ
           | '[' expr ']' array_type     { $$ = TypeNode::CreateArrayType($2, $4); }
           ;
 
-container_type: STRUCT '{' struct_members '}'                    { $$ = TypeNode::CreateStructType($3); }
-              | ENUM '{' enum_members decl_list '}'              { $$ = TypeNode::CreateEnumType(nullptr, $3, $4); }
-              | ENUM '(' type ')' '{' enum_members decl_list '}' { $$ = TypeNode::CreateEnumType($3, $6, $7); }
+container_type: STRUCT '{' struct_members '}'             { $$ = TypeNode::CreateStructType($3); }
+              | ENUM '{' enum_members '}'                 { $$ = TypeNode::CreateEnumType(nullptr, $3); }
+              | ENUM '(' type ')' '{' enum_members '}'    { $$ = TypeNode::CreateEnumType($3, $6); }
               ;
 
-enum_members: enum_field_list               { $$ = $1; }            
-            | enum_field_list enum_field    { $$ = DeclNode::AddToList($1, $2); }
+enum_members: enum_field_list decl_list    { $$ = DeclNode::CreateMembers(DeclNode::AddToList($1, $2)); }
+            | enum_field_list enum_field   { $$ = DeclNode::CreateMembers(DeclNode::AddToList($1, $2)); }
             ;
 
 enum_field_list: %empty                          { $$ = DeclNode::CreateEmptyList(); }

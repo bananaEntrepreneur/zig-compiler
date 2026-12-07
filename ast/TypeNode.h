@@ -31,10 +31,11 @@ class TypeNode {
     TypeNode() { id = NextNodeId(); }
 
  public:
-   static TypeNode* CreatePrimitiveType(const std::string& name);
+    static TypeNode* CreatePrimitiveType(const std::string& name);
     static TypeNode* CreateNameType(const std::string& name);
     static TypeNode* CreateArrayType(ExprNode* arraySize, TypeNode* elementType);
     static TypeNode* CreateStructType(DeclNode* members);
-    static TypeNode* CreateEnumType(TypeNode* enumBaseType, DeclNode* enumMembers, DeclNode* declList);};
+    static TypeNode* CreateEnumType(TypeNode* enumBaseType, DeclNode* members);
+};
 
 #endif // ZIG_COMPILER_TYPENODE_H
