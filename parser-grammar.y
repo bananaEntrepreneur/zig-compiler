@@ -215,4 +215,5 @@ if_stmt: IF '(' expr ')' stmt
        | IF '(' expr ')' block ELSE stmt
        | IF '(' expr ')' assign ELSE stmt
        | IF '(' expr ')' expr ELSE stmt
+       | IF '(' expr ')' RETURN expr ELSE stmt
        ;
