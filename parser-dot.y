@@ -266,7 +266,6 @@ for_input: expr                { $$ = $1; }
          | expr DOT_DOT expr   { $$ = ExprNode::CreateBinaryExpr("..", $1, $3); }
          ;
 
-if_stmt: IF '(' expr ')' stmt             { $$ = StmtNode::CreateIfStmt($3, $5, nullptr); }
        | IF '(' expr ')' block ELSE stmt  { $$ = StmtNode::CreateIfStmt($3, $5, $7); }
        | IF '(' expr ')' assign ELSE stmt { $$ = StmtNode::CreateIfStmt($3, $5, $7); }
        | IF '(' expr ')' expr ELSE stmt   { $$ = StmtNode::CreateIfExprStmt($3, $5, $7); }
