@@ -182,7 +182,7 @@ expr: container_type        { $$ = ExprNode::CreateTypeExpr($1); }
     | FLOAT                 { $$ = ExprNode::CreateFloatLiteral(*$1); }
     | CHAR                  { $$ = ExprNode::CreateCharLiteral(*$1); }
     | STRING                { $$ = ExprNode::CreateStringLiteral(*$1); }
-    | BOOL                  { $$ = ExprNode::CreateBoolLiteral(*$1); }
+    | BOOL                  { $$ = ExprNode::CreateBoolLiteral($1 ? "true" : "false"); }
     | UNDEFINED             { $$ = ExprNode::CreateUndefinedExpr(); }
 
     | expr '[' expr ']'     {$$ = ExprNode::CreateArrayAccessExpr($1, $3); }

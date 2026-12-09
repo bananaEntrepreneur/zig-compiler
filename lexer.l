@@ -165,8 +165,8 @@ OCT [0-7](_?[0-7])*
 
     /* Constants */
 
-"true"  { return BOOL; }
-"false" { return BOOL; }
+"true"  { yylval.BoolVal = true; return BOOL; }
+"false" { yylval.BoolVal = false; return BOOL; }
 
     /* Integer types. Number in [0,65535], no leading zero. */
 
