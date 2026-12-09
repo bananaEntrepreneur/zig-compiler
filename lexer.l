@@ -146,7 +146,7 @@ OCT [0-7](_?[0-7])*
 "export"     { std::cout << "Keyword: " << yytext << '\n'; }
 "extern"     { std::cout << "Keyword: " << yytext << '\n'; }
 "inline"     { std::cout << "Keyword: " << yytext << '\n'; }
-"linksection"{ std::cout << "Keyword: " << yytext << '\n'; }
+"linksection" { std::cout << "Keyword: " << yytext << '\n'; }
 "noalias"    { std::cout << "Keyword: " << yytext << '\n'; }
 "noinline"   { std::cout << "Keyword: " << yytext << '\n'; }
 "nosuspend"  { std::cout << "Keyword: " << yytext << '\n'; }
@@ -157,9 +157,9 @@ OCT [0-7](_?[0-7])*
 "suspend"    { std::cout << "Keyword: " << yytext << '\n'; }
 "switch"     { std::cout << "Keyword: " << yytext << '\n'; }
 "test"       { std::cout << "Keyword: " << yytext << '\n'; }
-"threadlocal"{ std::cout << "Keyword: " << yytext << '\n'; }
+"threadlocal" { std::cout << "Keyword: " << yytext << '\n'; }
 "union"      { std::cout << "Keyword: " << yytext << '\n'; }
-"unreachable"{ std::cout << "Keyword: " << yytext << '\n'; }
+"unreachable" { std::cout << "Keyword: " << yytext << '\n'; }
 "volatile"   { std::cout << "Keyword: " << yytext << '\n'; }
 "null"       { std::cout << "Null literal: " << yytext << '\n'; }
 
@@ -189,7 +189,7 @@ f128 { yylval.StrVal = new std::string("f128"); return PRIMITIVE_TYPE; }
 "anyerror"      { yylval.StrVal = new std::string("anyerror");     return PRIMITIVE_TYPE; }
 "anyopaque"     { yylval.StrVal = new std::string("anyopaque");    return PRIMITIVE_TYPE; }
 "comptime_int"  { yylval.StrVal = new std::string("comptime_int"); return PRIMITIVE_TYPE; }
-"comptime_float"{ yylval.StrVal = new std::string("comptime_float"); return PRIMITIVE_TYPE; }
+"comptime_float" { yylval.StrVal = new std::string("comptime_float"); return PRIMITIVE_TYPE; }
 "usize"         { yylval.StrVal = new std::string("usize");        return PRIMITIVE_TYPE; }
 "isize"         { yylval.StrVal = new std::string("isize");        return PRIMITIVE_TYPE; }
 "c_char"        { yylval.StrVal = new std::string("c_char");       return PRIMITIVE_TYPE; }
@@ -204,11 +204,6 @@ f128 { yylval.StrVal = new std::string("f128"); return PRIMITIVE_TYPE; }
 "c_longdouble"  { yylval.StrVal = new std::string("c_longdouble"); return PRIMITIVE_TYPE; }
 "type"          { yylval.StrVal = new std::string("type");         return PRIMITIVE_TYPE; }
 
-    /* Pointer-sized types */
-
-"usize" { std::cout << "Usize type: " << yytext << '\n'; }
-"isize" { std::cout << "Isize type: " << yytext << '\n'; }
-
     /* Identifiers */
 
 [A-Za-z_][A-Za-z0-9_]*      { yylval.StrVal = new std::string(yytext); return ID; }
@@ -217,7 +212,7 @@ f128 { yylval.StrVal = new std::string("f128"); return PRIMITIVE_TYPE; }
 
 @[a-zA-Z_][a-zA-Z0-9_]*     { yylval.StrVal = new std::string(yytext); return BUILTIN; }
 
-/* Punctuators */
+    /* Punctuators */
 
 "[" { return '['; }
 "]" { return ']'; }

@@ -11,6 +11,7 @@
 
 %code {
     extern int yylex(void);
+    extern int yylineno;
     void yyerror(const char* msg);
 
     ProgramNode* programRoot = nullptr;
@@ -76,7 +77,7 @@
 %precedence ';'
 %%
 
-program: decl_list { $$ = ProgramNode::Create("main", $1); }
+program: decl_list { $$ = programRoot = ProgramNode::Create("main", $1); }
        ;
 
 decl_list: %empty           { $$ = DeclNode::CreateEmptyList(); }
@@ -266,13 +267,15 @@ for_input: expr                { $$ = $1; }
          | expr DOT_DOT expr   { $$ = ExprNode::CreateBinaryExpr("..", $1, $3); }
          ;
 
+if_stmt: IF '(' expr ')' stmt             { $$ = StmtNode::CreateIfStmt($3, $5, nullptr); }
        | IF '(' expr ')' block ELSE stmt  { $$ = StmtNode::CreateIfStmt($3, $5, $7); }
        | IF '(' expr ')' assign ELSE stmt { $$ = StmtNode::CreateIfStmt($3, $5, $7); }
        | IF '(' expr ')' expr ELSE stmt   { $$ = StmtNode::CreateIfExprStmt($3, $5, $7); }
+       | IF '(' expr ')' RETURN expr ELSE stmt { $$ = StmtNode::CreateIfStmt($3, StmtNode::CreateReturnStmt($6), $8); }
        ;
 
 %%
 
 void yyerror(const char *msg) {
-    Console::Error(yylloc.first_line, yylloc.first_column, msg);
+    std::fprintf(stderr, "%d: %s\n", yylineno, msg);
 }
