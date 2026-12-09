@@ -98,6 +98,12 @@ void DotPrinter::LinkList(int from, const std::vector<StmtNode*>& nodes, const s
     for (auto* node : nodes) Link(from, node, label);
 }
 
+void DotPrinter::LinkArguments(int from, const std::vector<ExprNode*>& arguments) {
+    for (std::size_t i = 0; i < arguments.size(); ++i) {
+        Link(from, arguments[i], "argument " + std::to_string(i + 1));
+    }
+}
+
 int DotPrinter::PrintNode(ProgramNode* p) {
     Node(p->id, p->name.empty() ? "program" : "program: " + p->name, SHAPE_BOX, COLOR_DECL);
     Link(p->id, p->decls, "declarations");
@@ -123,12 +129,17 @@ int DotPrinter::PrintNode(DeclNode* d) {
             Link(d->id, d->initValue, "value");
             break;
 
-        case ENUM_DECL_FN:
-            Node(d->id, std::string(d->isPublic ? "pub fn: " : "fn: ") + d->name, SHAPE_BOX, COLOR_DECL);
-            LinkList(d->id, d->params, "param");
-            Link(d->id, d->returnType, "return type");
+        case ENUM_DECL_FN: {
+            std::string label = std::string(d->isPublic ? "pub fn: " : "fn: ") + d->name;
+            if (d->returnsError && !d->returnType) label += " -> !void";
+            Node(d->id, label, SHAPE_BOX, COLOR_DECL);
+            for (std::size_t i = 0; i < d->params.size(); ++i) {
+                Link(d->id, d->params[i], "param " + std::to_string(i + 1));
+            }
+            Link(d->id, d->returnType, d->returnsError ? "return type (!)" : "return type");
             Link(d->id, d->body, "body");
             break;
+        }
 
         case ENUM_DECL_PARAM:
             Node(d->id, "parameter: " + d->name, SHAPE_BOX, COLOR_DECL);
@@ -232,7 +243,7 @@ int DotPrinter::PrintNode(ExprNode* e) {
         case ENUM_EXPR_CALL:
             Node(e->id, "call", SHAPE_BOX, COLOR_EXPR);
             Link(e->id, e->callee, "callee");
-            LinkList(e->id, e->arguments, "argument");
+            LinkArguments(e->id, e->arguments);
             break;
 
         case ENUM_EXPR_FIELD_ACCESS:
@@ -248,7 +259,7 @@ int DotPrinter::PrintNode(ExprNode* e) {
 
         case ENUM_EXPR_POSITIONAL_INIT:
             Node(e->id, "positional initializer", SHAPE_BOX, COLOR_EXPR);
-            LinkList(e->id, e->positionalArguments, "argument");
+            LinkArguments(e->id, e->positionalArguments);
             break;
 
         case ENUM_EXPR_NAMED_INIT:
@@ -292,7 +303,7 @@ int DotPrinter::PrintNode(ExprNode* e) {
 
         case ENUM_EXPR_BUILTIN_CALL:
             Node(e->id, "builtin: " + e->builtinName, SHAPE_BOX, COLOR_EXPR);
-            LinkList(e->id, e->arguments, "argument");
+            LinkArguments(e->id, e->arguments);
             break;
 
         case ENUM_EXPR_FIELD_REF:
@@ -307,7 +318,7 @@ int DotPrinter::PrintNode(ExprNode* e) {
         case ENUM_EXPR_TYPE_INIT:
             Node(e->id, "type initializer", SHAPE_BOX, COLOR_EXPR);
             Link(e->id, e->initType, "type");
-            LinkList(e->id, e->positionalArguments, "argument");
+            LinkArguments(e->id, e->positionalArguments);
             LinkList(e->id, e->namedFields, "field");
             break;
     }

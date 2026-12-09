@@ -68,6 +68,10 @@ DeclNode* DeclNode::CreateEnumField(const std::string& name, ExprNode* value) {
     return result;
 }
 
+DeclNode* DeclNode::CreateMembers(DeclNode* memberList) {
+    return CreateList(memberList);
+}
+
 DeclNode* DeclNode::AddToList(DeclNode* list, DeclNode* newElement) {
     list->items.push_back(newElement);
     return list;

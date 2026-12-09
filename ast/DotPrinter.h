@@ -42,6 +42,7 @@ class DotPrinter {
     static void LinkList(int from, const std::vector<DeclNode*>& nodes, const std::string& label = "");
     static void LinkList(int from, const std::vector<ExprNode*>& nodes, const std::string& label = "");
     static void LinkList(int from, const std::vector<StmtNode*>& nodes, const std::string& label = "");
+    static void LinkArguments(int from, const std::vector<ExprNode*>& arguments);
 
 public:
     static void Print(ProgramNode* root, std::ostream& stream);

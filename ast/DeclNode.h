@@ -64,4 +64,4 @@ public:
     void setPublic(bool v)              { isPublic = v; }
 };
 
-#endif // ZIG_COMPILER_DECLNODE_H
+#endif
