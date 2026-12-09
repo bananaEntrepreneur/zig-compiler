@@ -133,35 +133,6 @@ OCT [0-7](_?[0-7])*
 "undefined"  { return UNDEFINED; }
 "var"        { return VAR; }
 "while"      { return WHILE; }
-"addrspace"  { std::cout << "Keyword: " << yytext << '\n'; }
-"align"      { std::cout << "Keyword: " << yytext << '\n'; }
-"allowzero"  { std::cout << "Keyword: " << yytext << '\n'; }
-"anyframe"   { std::cout << "Keyword: " << yytext << '\n'; }
-"anytype"    { std::cout << "Keyword: " << yytext << '\n'; }
-"asm"        { std::cout << "Keyword: " << yytext << '\n'; }
-"callconv"   { std::cout << "Keyword: " << yytext << '\n'; }
-"comptime"   { std::cout << "Keyword: " << yytext << '\n'; }
-"defer"      { std::cout << "Keyword: " << yytext << '\n'; }
-"errdefer"   { std::cout << "Keyword: " << yytext << '\n'; }
-"export"     { std::cout << "Keyword: " << yytext << '\n'; }
-"extern"     { std::cout << "Keyword: " << yytext << '\n'; }
-"inline"     { std::cout << "Keyword: " << yytext << '\n'; }
-"linksection" { std::cout << "Keyword: " << yytext << '\n'; }
-"noalias"    { std::cout << "Keyword: " << yytext << '\n'; }
-"noinline"   { std::cout << "Keyword: " << yytext << '\n'; }
-"nosuspend"  { std::cout << "Keyword: " << yytext << '\n'; }
-"opaque"     { std::cout << "Keyword: " << yytext << '\n'; }
-"orelse"     { std::cout << "Keyword: " << yytext << '\n'; }
-"packed"     { std::cout << "Keyword: " << yytext << '\n'; }
-"resume"     { std::cout << "Keyword: " << yytext << '\n'; }
-"suspend"    { std::cout << "Keyword: " << yytext << '\n'; }
-"switch"     { std::cout << "Keyword: " << yytext << '\n'; }
-"test"       { std::cout << "Keyword: " << yytext << '\n'; }
-"threadlocal" { std::cout << "Keyword: " << yytext << '\n'; }
-"union"      { std::cout << "Keyword: " << yytext << '\n'; }
-"unreachable" { std::cout << "Keyword: " << yytext << '\n'; }
-"volatile"   { std::cout << "Keyword: " << yytext << '\n'; }
-"null"       { std::cout << "Null literal: " << yytext << '\n'; }
 
     /* Constants */
 
@@ -227,11 +198,6 @@ f128 { yylval.StrVal = new std::string("f128"); return PRIMITIVE_TYPE; }
 ":" { return ':'; }
 ";" { return ';'; }
 
-    /* Operators (array) */
-
-"++" { std::cout << "Operator (array concat): " << yytext << '\n'; }
-"**" { std::cout << "Operator (array repeat): " << yytext << '\n'; }
-
     /* Operators (arithmetic) */
 
 "+" { return '+'; }
@@ -239,16 +205,6 @@ f128 { yylval.StrVal = new std::string("f128"); return PRIMITIVE_TYPE; }
 "*" { return '*'; }
 "/" { return '/'; }
 "%" { return '%'; }
-
-    /* Wrapping (%) and saturating (|) operators */
-
-"+%" { std::cout << "Operator (wrapping): " << yytext << '\n'; }
-"-%" { std::cout << "Operator (wrapping): " << yytext << '\n'; }
-"*%" { std::cout << "Operator (wrapping): " << yytext << '\n'; }
-"+|" { std::cout << "Operator (saturating): " << yytext << '\n'; }
-"-|" { std::cout << "Operator (saturating): " << yytext << '\n'; }
-"*|" { std::cout << "Operator (saturating): " << yytext << '\n'; }
-"<<|" { std::cout << "Operator (saturating): " << yytext << '\n'; }
 
     /* Operators (comparison) */
 
@@ -263,46 +219,23 @@ f128 { yylval.StrVal = new std::string("f128"); return PRIMITIVE_TYPE; }
 
 "!" { return '!'; }
 
-    /* Operators (bitwise) */
+    /* Capture separator */
 
-"<<" { std::cout << "Operator (bitwise): " << yytext << '\n'; }
-">>" { std::cout << "Operator (bitwise): " << yytext << '\n'; }
-"&" { std::cout << "Operator (bitwise): " << yytext << '\n'; }
 "|" { return '|'; }
-"^" { std::cout << "Operator (bitwise): " << yytext << '\n'; }
-"~" { std::cout << "Operator (bitwise): " << yytext << '\n'; }
 
     /* Operators (assignment) */
 
-"<<=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
-">>=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
 "+=" { return ADD_ASSIGN; }
 "-=" { return SUB_ASSIGN; }
 "*=" { return MUL_ASSIGN; }
 "/=" { return DIV_ASSIGN; }
 "%=" { return MOD_ASSIGN; }
-"&=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
-"|=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
-"^=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
-"+%=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
-"-%=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
-"*%=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
-"+|=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
-"-|=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
-"*|=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
-"<<|=" { std::cout << "Operator (assignment): " << yytext << '\n'; }
 "=" { return '='; }
 
     /* Operators (other) */
 
-".*" { std::cout << "Operator (struct deref): " << yytext << '\n'; }
-".?" { std::cout << "Operator (optional unwrap): " << yytext << '\n'; }
-"..." { std::cout << "Operator (range): " << yytext << '\n'; }
 ".." { return DOT_DOT; }
-"=>" { std::cout << "Operator (switch prong): " << yytext << '\n'; }
-"||" { std::cout << "Operator (error set merge): " << yytext << '\n'; }
 "." { return '.'; }
-"?" { std::cout << "Operator (optional): " << yytext << '\n'; }
 
 [ \t\r\n]+ { /* ignored */ }
 
