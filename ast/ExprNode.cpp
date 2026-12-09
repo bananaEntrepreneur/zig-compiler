@@ -148,13 +148,15 @@ ExprNode* ExprNode::CreateFieldInit(const std::string& name, ExprNode* value) {
     return result;
 }
 
-ExprNode* ExprNode::CreateTypeInitExpr(TypeNode* type, ExprNode* positionalInit) {
+ExprNode* ExprNode::CreateTypeInitExpr(TypeNode* type, ExprNode* initializer) {
     ExprNode* result = new ExprNode();
     result->nodeType = ENUM_EXPR_TYPE_INIT;
     result->initType = type;
 
-    if (positionalInit != nullptr)
-        result->positionalArguments = positionalInit->positionalArguments;
+    if (initializer != nullptr) {
+        result->positionalArguments = initializer->positionalArguments;
+        result->namedFields = initializer->namedFields;
+    }
 
     return result;
 }

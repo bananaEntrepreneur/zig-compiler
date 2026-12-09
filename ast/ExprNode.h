@@ -120,7 +120,7 @@ public:
     static ExprNode* CreatePositionalInit(ExprNode* argList);
     static ExprNode* CreateNamedInit(ExprNode* fieldInitList);
     static ExprNode* CreateFieldInit(const std::string& name, ExprNode* value);
-    static ExprNode* CreateTypeInitExpr(TypeNode* type, ExprNode* positionalInit);
+    static ExprNode* CreateTypeInitExpr(TypeNode* type, ExprNode* initializer);
 
     static ExprNode* CreateArgList(ExprNode* first);
     static ExprNode* CreateEmptyArgList();
