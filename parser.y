@@ -9,6 +9,9 @@
     #include "ast/StmtNode.h"
 }
 
+%printer { if ($$) fprintf(yyo, "\"%s\"", $$->c_str()); } <StrVal>
+%printer { fprintf(yyo, "%s", $$ ? "true" : "false"); } <BoolVal>
+
 %code {
     extern int yylex(void);
     extern int yylineno;
