@@ -89,10 +89,14 @@ while i < len(lines):
 
             stack.append(create_nterm(i, nterm_name, nterm_body))
 
-    elif line.startswith("syntax"):
-        components = line.split()
+    elif line.startswith("error: "):
+        print(line, file=sys.stderr)
+
+    elif re.match(r"^(?:\d+: )?syntax error\b", line):
+        print(line, file=sys.stderr)
         stack.append(create_token(i, "SYNTAX ERROR", line))
         stack = [create_nterm(i + 1, "SYNTAX ERROR IN PROGRAM", stack)]
+        break
 
     i += 1
 

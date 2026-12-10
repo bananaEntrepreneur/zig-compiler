@@ -28,10 +28,13 @@ g++ -std=c++17 -I. -I"$build_dir" \
     -o "$build_dir/zig-parser"
 
 echo "[4/4] Построение дерева разбора..."
-"$build_dir/zig-parser" < "$input" > /dev/null 2> "$build_dir/parsing.txt"
+parse_status=0
+"$build_dir/zig-parser" < "$input" > /dev/null 2> "$build_dir/parsing.txt" || parse_status=$?
+[ "$parse_status" -le 1 ] || exit "$parse_status"
 
 python3 bivi.py "$build_dir/parsing.txt" > "$build_dir/parse_tree.dot"
 
 dot -Tsvg "$build_dir/parse_tree.dot" -o parse_tree.svg
 
 echo "Готово! Результат: parse_tree.svg"
+exit "$parse_status"
