@@ -3,6 +3,7 @@
 %x MLSTR STR CHR QIDENT
 
 %{
+#include <cerrno>
 #include <iostream>
 #include <string>
 #include <cstdlib>
@@ -13,7 +14,7 @@ static std::string ml;
 static std::string literal;
 static int literal_line;
 
-static unsigned long long int_value(const char* text, int base);
+static int integer_token(const char* text, int base);
 static double float_value(const char* text);
 static const char* literal_type_from_condition(int condition);
 static void report(int line, const std::string& message);
@@ -100,17 +101,14 @@ OCT [0-7](_?[0-7])*
     /* Examples:  0x1.1p+1, 0x1.1, 0x11p+10, 0x1.1p10 */
 0x{HEX}(\.{HEX}([pP][+-]?{DEC})?|[pP][+-]?{DEC}) { double v = float_value(yytext); std::cout << "Hex float literal: " << v << '\n'; }
 
-0x{HEX} { unsigned long long v = int_value(yytext + 2, 16); std::cout << "Hex integer literal: " << v << '\n'; }
-
-0b{BIN} { unsigned long long v = int_value(yytext + 2, 2); std::cout << "Binary integer literal: " << v << '\n'; }
-
-0o{OCT} { unsigned long long v = int_value(yytext + 2, 8); std::cout << "Octal integer literal: " << v << '\n'; }
-
     /* DEC float may contain either a fractional part, or an exponential part, or both simultaneously. */
     /* Examples:  1.1e+1, 1.1, 11e+10, 1.1E10 */
 {DEC}(\.{DEC}([eE][+-]?{DEC})?|[eE][+-]?{DEC}) { double v = float_value(yytext); std::cout << "Float literal: " << v << '\n'; }
 
-{DEC} { unsigned long long v = int_value(yytext, 10); std::cout << "Integer literal: " << v << '\n'; }
+0x{HEX} { return integer_token(yytext, 16); }
+0b{BIN} { return integer_token(yytext, 2); }
+0o{OCT} { return integer_token(yytext, 8); }
+{DEC}   { return integer_token(yytext, 10); }
 
     /* Keywords */
 
@@ -295,17 +293,22 @@ static std::string strip_underscores(const char* text) {
     return digits;
 }
 
-/*! Parse an integer literal into its value.
- *  \param[in] text literal with skipped base prefix.
- *  \param[in] base 2, 8, 10 or 16.
- *  \return the value, saturated at ULLONG_MAX.
+/*! Parse a matched integer literal and store its value in yylval.IntVal.
+ *  \param[in] text Full literal text, including any base prefix and underscores.
+ *  \param[in] base Numeric base (2, 8, 10, or 16).
+ *  \return INT on success or YYUNDEF after reporting overflow.
  */
-static unsigned long long int_value(const char* text, int base) {
-    std::string digits = strip_underscores(text);
+static int integer_token(const char* text, int base) {
+    std::string digits = strip_underscores(base == 10 ? text : text + 2);
+    errno = 0;
+    long long value = std::strtoll(digits.c_str(), nullptr, base);
+    if (errno == ERANGE) {
+        report(yylineno, std::string("integer literal out of range: ") + text);
+        return YYUNDEF;
+    }
 
-    unsigned long long value = strtoull(digits.c_str(), nullptr, base);
-
-    return value;
+    yylval.IntVal = value;
+    return INT;
 }
 
 /*! Parse a floating-point literal into its value.

@@ -24,6 +24,7 @@
 
 %union {
     bool                BoolVal;
+    long long           IntVal;
     std::string*        StrVal;
     ProgramNode*        Program;
     DeclNode*           Decl;
@@ -40,7 +41,8 @@
 %token DOT_DOT
 %token UNDEFINED ERROR
 
-%token <StrVal> ID INT FLOAT CHAR STRING PRIMITIVE_TYPE BUILTIN
+%token <StrVal> ID FLOAT CHAR STRING PRIMITIVE_TYPE BUILTIN
+%token <IntVal> INT
 %token <BoolVal> BOOL
 
 %type <Program> program
@@ -179,7 +181,7 @@ expr: container_type        { $$ = ExprNode::CreateTypeExpr($1); }
 
     | '(' expr ')'          { $$ = $2; }
     | ID                    { $$ = ExprNode::CreateNameExpr(*$1); }
-    | INT                   { $$ = ExprNode::CreateIntLiteral(*$1); }
+    | INT                   { $$ = ExprNode::CreateIntLiteral(std::to_string($1)); }
     | FLOAT                 { $$ = ExprNode::CreateFloatLiteral(*$1); }
     | CHAR                  { $$ = ExprNode::CreateCharLiteral(*$1); }
     | STRING                { $$ = ExprNode::CreateStringLiteral(*$1); }
