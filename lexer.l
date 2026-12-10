@@ -206,10 +206,10 @@ f128 { yylval.StrVal = new std::string("f128"); return PRIMITIVE_TYPE; }
 
     /* Operators (comparison) */
 
-"==" { std::cout << "Operator (comparison): " << yytext << '\n'; }
-"!=" { std::cout << "Operator (comparison): " << yytext << '\n'; }
-"<=" { std::cout << "Operator (comparison): " << yytext << '\n'; }
-">=" { std::cout << "Operator (comparison): " << yytext << '\n'; }
+"==" { return EQUAL; }
+"!=" { return NOT_EQUAL; }
+"<=" { return LESS_EQUAL; }
+">=" { return GREAT_EQUAL; }
 "<" { return '<'; }
 ">" { return '>'; }
 
