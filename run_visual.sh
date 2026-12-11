@@ -1,17 +1,7 @@
 #!/bin/sh
 set -eu
 
-if [ "$#" -ne 1 ]; then
-    echo "Использование: ./run.sh <input_file>"
-    exit 1
-fi
-
 input="$1"
-
-if [ ! -f "$input" ]; then
-    echo "Файл не найден: $input"
-    exit 1
-fi
 
 build_dir=$(mktemp -d)
 trap 'rm -rf "$build_dir"' EXIT
@@ -34,4 +24,4 @@ python3 bivi.py "$build_dir/parsing.txt" > "$build_dir/parse_tree.dot"
 
 dot -Tsvg "$build_dir/parse_tree.dot" -o parse_tree.svg
 
-echo "Готово! Результат: parse_tree.svg"
+echo "Готово"
