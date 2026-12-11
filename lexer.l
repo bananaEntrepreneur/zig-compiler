@@ -16,6 +16,7 @@ static int literal_line;
 
 static int integer_token(const char* text, int base);
 static double float_value(const char* text);
+static std::string strip_underscores(const char* text);
 static const char* literal_type_from_condition(int condition);
 static void report(int line, const std::string& message);
 static bool validate_int_size(const char* text);
@@ -47,7 +48,8 @@ OCT [0-7](_?[0-7])*
         return YYUNDEF;
     }
 
-    std::cout << "Char literal: " << literal << '\n';
+    yylval.StrVal = new std::string(literal);
+    return CHAR;
 }
 
     /* String literal */
@@ -56,13 +58,21 @@ OCT [0-7](_?[0-7])*
 
 <STR,QIDENT>[^\\"\n]+ { literal += yytext; }
 
-<STR>\" { std::cout << "String literal: " << literal << '\n'; BEGIN(INITIAL); }
+<STR>\" {
+    BEGIN(INITIAL);
+    yylval.StrVal = new std::string(literal);
+    return STRING;
+}
 
     /* Quoted identifier. Backslash and escape sequences can be used - it will be just an id. */
 
 @\" { literal.clear(); literal_line = yylineno; BEGIN(QIDENT); }
 
-<QIDENT>\" { std::cout << "Quoted identifier: " << literal << '\n'; BEGIN(INITIAL); }
+<QIDENT>\" {
+    BEGIN(INITIAL);
+    yylval.StrVal = new std::string(literal);
+    return ID;
+}
 
     /* Escape sequences */
 
@@ -103,18 +113,36 @@ OCT [0-7](_?[0-7])*
 
 <MLSTR>\r?\n[ \t]*\\\\ { ml += '\n'; } // Может быть несколько пустых строчек между многострочными строчками
 
-<MLSTR>\r?\n { std::cout << "Multiline string literal: " << ml << '\n'; BEGIN(INITIAL); }
+<MLSTR>\r?\n {
+    BEGIN(INITIAL);
+    yylval.StrVal = new std::string(ml);
+    return STRING;
+}
 
-<MLSTR><<EOF>> { std::cout << "Multiline string literal: " << ml << '\n'; BEGIN(INITIAL); }
+<MLSTR><<EOF>> {
+    BEGIN(INITIAL);
+    yylval.StrVal = new std::string(ml);
+    return STRING;
+}
 
     /* Numbers */
     /* Hex float may contain either a fractional part, or an exponential part, or both simultaneously. */
     /* Examples:  0x1.1p+1, 0x1.1, 0x11p+10, 0x1.1p10 */
-0x{HEX}(\.{HEX}([pP][+-]?{DEC})?|[pP][+-]?{DEC}) { double v = float_value(yytext); std::cout << "Hex float literal: " << v << '\n'; }
+0x{HEX}(\.{HEX}([pP][+-]?{DEC})?|[pP][+-]?{DEC}) {
+    double v = float_value(yytext);
+    std::cout << "Hex float literal: " << v << '\n';
+    yylval.StrVal = new std::string(strip_underscores(yytext));
+    return FLOAT;
+}
 
     /* DEC float may contain either a fractional part, or an exponential part, or both simultaneously. */
     /* Examples:  1.1e+1, 1.1, 11e+10, 1.1E10 */
-{DEC}(\.{DEC}([eE][+-]?{DEC})?|[eE][+-]?{DEC}) { double v = float_value(yytext); std::cout << "Float literal: " << v << '\n'; }
+{DEC}(\.{DEC}([eE][+-]?{DEC})?|[eE][+-]?{DEC}) {
+    double v = float_value(yytext);
+    std::cout << "Float literal: " << v << '\n';
+    yylval.StrVal = new std::string(strip_underscores(yytext));
+    return FLOAT;
+}
 
 0x{HEX} { return integer_token(yytext, 16); }
 0b{BIN} { return integer_token(yytext, 2); }
