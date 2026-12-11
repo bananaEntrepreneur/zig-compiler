@@ -21,12 +21,12 @@ pub fn main() void {
     const i = [_]u8{};
 
     const conf1: Config = Config{};
-    const conf2: Config = .{};
+    var conf2: Config = .{};
+    conf2.port = 127;
 
     _ = y;
     _ = i;
     _ = conf1;
-    _ = conf2;
 
     std.debug.print("{d}", .{x});
 }
