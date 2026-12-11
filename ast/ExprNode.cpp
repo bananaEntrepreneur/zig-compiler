@@ -1,38 +1,38 @@
 
 #include "ExprNode.h"
 
-ExprNode* ExprNode::CreateIntLiteral(const std::string& value) {
+ExprNode* ExprNode::CreateIntLiteral(const int value) {
     ExprNode* result = new ExprNode();
     result->nodeType = ENUM_EXPR_INT;
-    result->literalValue = value;
+    result->integerLiteral = value;
     return result;
 }
 
-ExprNode* ExprNode::CreateFloatLiteral(const std::string& value) {
+ExprNode* ExprNode::CreateFloatLiteral(const double value) {
     ExprNode* result = new ExprNode();
     result->nodeType = ENUM_EXPR_FLOAT;
-    result->literalValue = value;
+    result->floatLiteral = value;
     return result;
 }
 
-ExprNode* ExprNode::CreateBoolLiteral(const std::string& value) {
+ExprNode* ExprNode::CreateBoolLiteral(const bool value) {
     ExprNode* result = new ExprNode();
     result->nodeType = ENUM_EXPR_BOOL;
-    result->literalValue = value;
+    result->boolLiteral = value;
     return result;
 }
 
 ExprNode* ExprNode::CreateStringLiteral(const std::string& value) {
     ExprNode* result = new ExprNode();
     result->nodeType = ENUM_EXPR_STRING;
-    result->literalValue = value;
+    result->stringLiteral = value;
     return result;
 }
 
 ExprNode* ExprNode::CreateCharLiteral(const std::string& value) {
     ExprNode* result = new ExprNode();
     result->nodeType = ENUM_EXPR_CHAR;
-    result->literalValue = value;
+    result->stringLiteral = value;
     return result;
 }
 

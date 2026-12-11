@@ -184,11 +184,11 @@ expr: container_type        { $$ = ExprNode::CreateTypeExpr($1); }
 
     | '(' expr ')'          { $$ = $2; }
     | ID                    { $$ = ExprNode::CreateNameExpr(*$1); }
-    | INT                   { $$ = ExprNode::CreateIntLiteral(std::to_string($1)); }
-    | FLOAT                 { $$ = ExprNode::CreateFloatLiteral(*$1); }
+    | INT                   { $$ = ExprNode::CreateIntLiteral($1); }
+    | FLOAT                 { $$ = ExprNode::CreateFloatLiteral(std::stod(*$1)); }
     | CHAR                  { $$ = ExprNode::CreateCharLiteral(*$1); }
     | STRING                { $$ = ExprNode::CreateStringLiteral(*$1); }
-    | BOOL                  { $$ = ExprNode::CreateBoolLiteral($1 ? "true" : "false"); }
+    | BOOL                  { $$ = ExprNode::CreateBoolLiteral($1); }
     | UNDEFINED             { $$ = ExprNode::CreateUndefinedExpr(); }
 
     | expr '[' expr ']'     {$$ = ExprNode::CreateArrayAccessExpr($1, $3); }

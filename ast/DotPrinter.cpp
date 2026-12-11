@@ -195,23 +195,23 @@ int DotPrinter::PrintNode(TypeNode* t) {
 int DotPrinter::PrintNode(ExprNode* e) {
     switch (e->nodeType) {
         case ENUM_EXPR_INT:
-            Node(e->id, "int: " + e->literalValue, SHAPE_ELLIPSE, COLOR_WHITE);
+            Node(e->id, "int: " + std::to_string(e->integerLiteral), SHAPE_ELLIPSE, COLOR_WHITE);
             break;
 
         case ENUM_EXPR_FLOAT:
-            Node(e->id, "float: " + e->literalValue, SHAPE_ELLIPSE, COLOR_WHITE);
+            Node(e->id, "float: " + std::to_string(e->floatLiteral), SHAPE_ELLIPSE, COLOR_WHITE);
             break;
 
         case ENUM_EXPR_BOOL:
-            Node(e->id, "bool: " + e->literalValue, SHAPE_ELLIPSE, COLOR_WHITE);
+            Node(e->id, std::string("bool: ") + (e->boolLiteral ? "true" : "false"), SHAPE_ELLIPSE, COLOR_WHITE);
             break;
 
         case ENUM_EXPR_STRING:
-            Node(e->id, "string: \"" + e->literalValue + "\"", SHAPE_ELLIPSE, COLOR_WHITE);
+            Node(e->id, "string: \"" + e->stringLiteral + "\"", SHAPE_ELLIPSE, COLOR_WHITE);
             break;
 
         case ENUM_EXPR_CHAR:
-            Node(e->id, "char: '" + e->literalValue + "'", SHAPE_ELLIPSE, COLOR_WHITE);
+            Node(e->id, "char: '" + e->stringLiteral + "'", SHAPE_ELLIPSE, COLOR_WHITE);
             break;
 
         case ENUM_EXPR_NULL:
