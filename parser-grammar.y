@@ -132,9 +132,11 @@ expr: container_type
 
     | expr '[' expr ']'
     | array_type positional_init_body
-
+    | '.' positional_init_body
+    
     | '.' named_init_body
     | ID named_init_body
+    | ID '{' '}'
 
     | ID '(' arg_list_opt ')'
     | expr '.' ID '(' arg_list_opt ')'
@@ -151,8 +153,7 @@ positional_init_body: '{' '}'
          | '{' arg_list ',' '}'
          ;
 
-named_init_body: '{' '}'
-         | '{' field_init_list '}'
+named_init_body: '{' field_init_list '}'
          | '{' field_init_list ',' '}'
          ;
 

@@ -193,9 +193,11 @@ expr: container_type        { $$ = ExprNode::CreateTypeExpr($1); }
 
     | expr '[' expr ']'     {$$ = ExprNode::CreateArrayAccessExpr($1, $3); }
     | array_type positional_init_body { $$ = ExprNode::CreateTypeInitExpr($1, $2); }
+    | '.' positional_init_body { $$ = $2; }
 
     | '.' named_init_body   { $$ = $2; }
     | ID named_init_body    { $$ = ExprNode::CreateTypeInitExpr(TypeNode::CreateNameType(*$1), $2); }
+    | ID '{' '}'            { $$ = ExprNode::CreateTypeInitExpr(TypeNode::CreateNameType(*$1), ExprNode::CreateNamedInit(nullptr)); }
 
     | ID '(' arg_list_opt ')'           { $$ = ExprNode::CreateCallExpr(ExprNode::CreateNameExpr(*$1), $3); }
     | expr '.' ID '(' arg_list_opt ')'  { $$ = ExprNode::CreateCallExpr(ExprNode::CreateFieldAccessExpr($1, *$3), $5); }
@@ -212,10 +214,9 @@ positional_init_body: '{' '}'              { $$ = ExprNode::CreatePositionalInit
                     | '{' arg_list ',' '}' { $$ = ExprNode::CreatePositionalInit($2); }
                     ;
 
-named_init_body: '{' '}'                     { $$ = ExprNode::CreateNamedInit(nullptr); }
-                | '{' field_init_list '}'    { $$ = ExprNode::CreateNamedInit($2); }
-                | '{' field_init_list ',' '}'{ $$ = ExprNode::CreateNamedInit($2); }
-                ;
+named_init_body: '{' field_init_list '}'    { $$ = ExprNode::CreateNamedInit($2); }
+               | '{' field_init_list ',' '}'{ $$ = ExprNode::CreateNamedInit($2); }
+               ;
 
 field_init_list: field_init                      { $$ = ExprNode::CreateFieldInitList($1); }
                | field_init_list ',' field_init  { $$ = ExprNode::AddToFieldInitList($1, $3); }
