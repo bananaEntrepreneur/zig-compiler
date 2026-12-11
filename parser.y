@@ -194,8 +194,8 @@ expr: container_type        { $$ = ExprNode::CreateTypeExpr($1); }
     | expr '[' expr ']'     {$$ = ExprNode::CreateArrayAccessExpr($1, $3); }
     | array_type positional_init_body { $$ = ExprNode::CreateTypeInitExpr($1, $2); }
 
-    | '.' named_init_body   { $$ = ExprNode::CreateNamedInit($2); }
-    | ID named_init_body    { $$ = ExprNode::CreateNamedInit($2); }
+    | '.' named_init_body   { $$ = $2; }
+    | ID named_init_body    { $$ = ExprNode::CreateTypeInitExpr(TypeNode::CreateNameType(*$1), $2); }
 
     | ID '(' arg_list_opt ')'           { $$ = ExprNode::CreateCallExpr(ExprNode::CreateNameExpr(*$1), $3); }
     | expr '.' ID '(' arg_list_opt ')'  { $$ = ExprNode::CreateCallExpr(ExprNode::CreateFieldAccessExpr($1, *$3), $5); }

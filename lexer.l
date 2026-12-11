@@ -41,13 +41,13 @@ OCT [0-7](_?[0-7])*
 <CHR>[^\\'\n] { literal += yytext; }
 
 <CHR>' {
-    if (literal.size() == 1) {
-        std::cout << "Char literal: " << literal << '\n';
-    } else {
+    BEGIN(INITIAL);
+    if (literal.size() != 1) {
         report(literal_line, "character literal must hold exactly one character");
+        return YYUNDEF;
     }
 
-    BEGIN(INITIAL);
+    std::cout << "Char literal: " << literal << '\n';
 }
 
     /* String literal */
@@ -76,13 +76,24 @@ OCT [0-7](_?[0-7])*
 
     /* Other escape */
 
-<CHR,STR,QIDENT>\\.? { report(yylineno, std::string("invalid escape sequence: ") + yytext); }
+<CHR,STR,QIDENT>\\.? {
+    report(yylineno, std::string("invalid escape sequence: ") + yytext);
+    return YYUNDEF;
+}
 
     /* No closing delimiter before the line or the file ends. Report which type of literal was left open. */
 
-<CHR,STR,QIDENT>\n { report(literal_line, std::string("unterminated ") + literal_type_from_condition(YY_START)); BEGIN(INITIAL); }
+<CHR,STR,QIDENT>\n {
+    report(literal_line, std::string("unterminated ") + literal_type_from_condition(YY_START));
+    BEGIN(INITIAL);
+    return YYUNDEF;
+}
 
-<CHR,STR,QIDENT><<EOF>> { report(literal_line, std::string("unterminated ") + literal_type_from_condition(YY_START)); BEGIN(INITIAL); }
+<CHR,STR,QIDENT><<EOF>> {
+    report(literal_line, std::string("unterminated ") + literal_type_from_condition(YY_START));
+    BEGIN(INITIAL);
+    return YYUNDEF;
+}
 
     /* Multiline string. Extra \n between last line and ';' don't count. */
 
@@ -139,8 +150,8 @@ OCT [0-7](_?[0-7])*
 
     /* Integer types. Number in [0,65535], no leading zero. */
 
-u[0-9]+ { if (!validate_int_size(yytext)) return ERROR; yylval.StrVal = new std::string(yytext); return PRIMITIVE_TYPE; }
-i[0-9]+ { if (!validate_int_size(yytext)) return ERROR; yylval.StrVal = new std::string(yytext); return PRIMITIVE_TYPE; }
+u[0-9]+ { if (!validate_int_size(yytext)) return YYUNDEF; yylval.StrVal = new std::string(yytext); return PRIMITIVE_TYPE; }
+i[0-9]+ { if (!validate_int_size(yytext)) return YYUNDEF; yylval.StrVal = new std::string(yytext); return PRIMITIVE_TYPE; }
 
     /* Float types */
 
@@ -239,7 +250,10 @@ f128 { yylval.StrVal = new std::string("f128"); return PRIMITIVE_TYPE; }
 
     /* Errors */
 
-<*>. { report(yylineno, std::string("unexpected character: ") + yytext); }
+<*>. {
+    report(yylineno, std::string("unexpected character: ") + yytext);
+    return YYUNDEF;
+}
 
 %%
 
