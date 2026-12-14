@@ -24,7 +24,8 @@ def print_parse_node(node):
         else:
             label_str = node["type"]
 
-        label_str = label_str.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+        label_str = label_str.replace("\\", "\\\\").replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+        label_str = label_str.replace("\\", "\\\\").replace('"', '\\"')
         print(f'{node["id"]} [label="{label_str}"];')
 
     elif node["node_type"] == "nterm":
@@ -43,8 +44,8 @@ if len(sys.argv) != 2:
     sys.exit(1)
 
 
-with open(sys.argv[1], encoding="utf-8") as file:
-    lines = file.read().splitlines()
+with open(sys.argv[1], encoding="utf-8", newline="") as file:
+    lines = file.read().split("\n")
 
 
 stack = []
@@ -54,19 +55,24 @@ while i < len(lines):
     line = lines[i]
 
     if line.startswith("Shifting"):
-        match = re.match(r"Shifting token (\S+)(?: \((.*)\))?$", line)
+        token_line = i
+        while i + 1 < len(lines) and not re.fullmatch(r"Entering state \d+", lines[i + 1]):
+            i += 1
+            line += "\n" + lines[i]
+        match = re.fullmatch(r"Shifting token (\S+)(?: \((.*)\))?", line, re.DOTALL)
 
         if match:
             token_name = match.group(1)
             token_info = match.group(2) or ""
 
             if ": " in token_info:
-                value = token_info.rsplit(": ", 1)[1]
+                value = token_info.split(": ", 1)[1]
             else:
                 value = token_info
 
-            value = value.strip().strip('"')
-            stack.append(create_token(i, token_name, value))
+            if value.startswith('"') and value.endswith('"'):
+                value = value[1:-1]
+            stack.append(create_token(token_line, token_name, value))
 
     elif line.startswith("Reducing"):
         i += 1
