@@ -55,9 +55,8 @@ public:
     static DeclNode* CreateStructField(const std::string& name, TypeNode* type, ExprNode* defaultValue);
     static DeclNode* CreateEnumField(const std::string& name, ExprNode* value);
 
-    static DeclNode* CreateMembers(DeclNode* memberList);
-
     static DeclNode* AddToList(DeclNode* list, DeclNode* newElement);
+    static DeclNode* AppendList(DeclNode* list, DeclNode* elements);
 
     std::vector<DeclNode*>& getItems()  { return items; }
     std::vector<DeclNode*>& getParams() { return params; }

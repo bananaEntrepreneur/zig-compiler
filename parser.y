@@ -118,8 +118,8 @@ container_type: STRUCT '{' struct_members '}'             { $$ = TypeNode::Creat
               | ENUM '(' type ')' '{' enum_members '}'    { $$ = TypeNode::CreateEnumType($3, $6); }
               ;
 
-enum_members: enum_field_list decl_list    { $$ = DeclNode::CreateMembers(DeclNode::AddToList($1, $2)); }
-            | enum_field_list enum_field   { $$ = DeclNode::CreateMembers(DeclNode::AddToList($1, $2)); }
+enum_members: enum_field_list decl_list    { $$ = DeclNode::AppendList($1, $2); }
+            | enum_field_list enum_field   { $$ = DeclNode::AddToList($1, $2); }
             ;
 
 enum_field_list: %empty                          { $$ = DeclNode::CreateEmptyList(); }
