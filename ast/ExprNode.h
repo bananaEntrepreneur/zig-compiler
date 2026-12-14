@@ -53,7 +53,7 @@ class ExprNode {
     int id;
     ExprNodeType nodeType;
 
-    int integerLiteral;
+    long long integerLiteral;
     bool boolLiteral;
     double floatLiteral;
     std::string stringLiteral;
@@ -101,7 +101,7 @@ class ExprNode {
     ExprNode() { id = NextNodeId(); }
 
 public:
-    static ExprNode* CreateIntLiteral(const int value);
+    static ExprNode* CreateIntLiteral(long long value);
     static ExprNode* CreateFloatLiteral(const double value);
     static ExprNode* CreateBoolLiteral(const bool value);
     static ExprNode* CreateStringLiteral(const std::string& value);

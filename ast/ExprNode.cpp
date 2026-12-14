@@ -1,7 +1,7 @@
 
 #include "ExprNode.h"
 
-ExprNode* ExprNode::CreateIntLiteral(const int value) {
+ExprNode* ExprNode::CreateIntLiteral(const long long value) {
     ExprNode* result = new ExprNode();
     result->nodeType = ENUM_EXPR_INT;
     result->integerLiteral = value;
