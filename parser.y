@@ -11,6 +11,7 @@
 
 %printer { if ($$) fprintf(yyo, "\"%s\"", $$->c_str()); } <StrVal>
 %printer { fprintf(yyo, "%s", $$ ? "true" : "false"); } <BoolVal>
+%printer { fprintf(yyo, "%lld", $$); } <IntVal>
 
 %code {
     extern int yylex(void);
